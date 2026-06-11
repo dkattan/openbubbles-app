@@ -792,6 +792,20 @@ class SetupView extends StatefulWidget {
 class _SetupViewState extends OptimizedState<SetupView> {
   final controller = Get.put(SetupViewController(), permanent: true);
 
+  void jumpToAppleAccountAfterRestore() {
+    if (!mounted || !kIsDesktop || !usingRustPush) return;
+    if (controller.pageController.hasClients) {
+      if ((controller.pageController.page ?? 0) < 2) {
+        Logger.info("Restored desktop setup; opening Apple Account page");
+        controller.pageController.jumpToPage(2);
+      }
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      jumpToAppleAccountAfterRestore();
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -820,6 +834,7 @@ class _SetupViewState extends OptimizedState<SetupView> {
         controller.config = restored.osConfig;
         controller.cachedState = restored.push;
         await controller.setupConnection();
+        jumpToAppleAccountAfterRestore();
       }
 
       var dumb = File("${pushService.statePath}/dumb");

@@ -14,6 +14,20 @@ class MainFlutterWindow: BitsdojoWindow {
     self.contentViewController = flutterViewController
     self.setFrame(windowFrame, display: true)
 
+    FlutterMethodChannel(
+      name: "launch_at_startup", binaryMessenger: flutterViewController.engine.binaryMessenger
+    )
+    .setMethodCallHandler { (_ call: FlutterMethodCall, result: @escaping FlutterResult) in
+      switch call.method {
+      case "launchAtStartupIsEnabled":
+        result(false)
+      case "launchAtStartupSetEnabled":
+        result(nil)
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
+
     RegisterGeneratedPlugins(registry: flutterViewController)
 
     super.awakeFromNib()

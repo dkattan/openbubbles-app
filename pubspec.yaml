@@ -215,6 +215,7 @@ dependencies:
   google_sign_in_all_platforms: ^1.0.0
   cbor: ^6.3.5
   dpad: ^2.0.2
+  media_kit_libs_macos_video: ^1.1.4
 
 
 dependency_overrides:
